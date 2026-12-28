@@ -1,0 +1,17 @@
+[project]
+name = "db-mcp"
+version = "0.1.0"
+description = "Proof-of-concept pure-Python MCP server with real-time dynamic MCP App UI for drug degradation what-if analysis"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=1.9.0",
+]
+
+[project.scripts]
+db-mcp = "server:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+]
