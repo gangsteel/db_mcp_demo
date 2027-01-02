@@ -15,12 +15,12 @@
       --border-primary: var(--color-border-primary, #e2e8f0);
       --border-secondary: var(--color-border-secondary, #cbd5e1);
       --accent: #2563eb;
-      --accent-soft: rgba(37, 99, 235, 0.12);
+      --accent-soft: rgba(37, 99, 235, 0.1);
       --success: var(--color-text-success, #15803d);
       --warning: var(--color-text-warning, #b45309);
       --danger: var(--color-text-danger, #b91c1c);
       --info: var(--color-text-info, #1d4ed8);
-      --radius: 10px;
+      --radius: 8px;
       --font: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
     }
 
@@ -33,162 +33,140 @@
       font-family: var(--font);
       font-size: 13px;
       line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
     }
 
     .app {
-      padding: 14px 16px 18px;
-      max-width: 960px;
+      padding: 16px;
+      max-width: 920px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
 
     .header {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       gap: 12px;
       flex-wrap: wrap;
     }
+    .header-text {
+      min-width: 0;
+      flex: 1;
+    }
     .title {
-      font-size: 16px;
-      font-weight: 650;
+      font-size: 15px;
+      font-weight: 600;
       margin: 0;
       letter-spacing: -0.01em;
     }
     .subtitle {
       font-size: 12px;
       color: var(--text-secondary);
-      margin: 3px 0 0;
+      margin: 2px 0 0;
     }
 
     .toolbar {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
       align-items: center;
     }
 
     select, input[type="text"] {
-      background: var(--bg-secondary);
+      background: var(--bg-primary);
       color: var(--text-primary);
       border: 1px solid var(--border-primary);
-      border-radius: 7px;
-      padding: 5px 9px;
+      border-radius: 6px;
+      padding: 5px 8px;
       font-size: 12px;
       font-family: inherit;
+      outline: none;
+    }
+    select:focus, input[type="text"]:focus {
+      border-color: var(--accent);
     }
 
     .btn {
-      background: var(--bg-secondary);
-      color: var(--text-primary);
+      background: transparent;
+      color: var(--text-secondary);
       border: 1px solid var(--border-primary);
-      border-radius: 7px;
-      padding: 5px 10px;
-      font-size: 12px;
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 11.5px;
       font-weight: 500;
+      font-family: inherit;
       cursor: pointer;
-      transition: background 0.12s, border-color 0.12s;
+      transition: background 0.12s, color 0.12s, border-color 0.12s;
     }
-    .btn:hover { background: var(--bg-tertiary); border-color: var(--border-secondary); }
+    .btn:hover { background: var(--bg-secondary); color: var(--text-primary); border-color: var(--border-secondary); }
     .btn.primary {
       background: var(--accent);
       color: #ffffff;
       border-color: var(--accent);
     }
-    .btn.primary:hover { opacity: 0.92; }
-    .btn.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
+    .btn.primary:hover { opacity: 0.9; }
+    .btn.ghost {
+      border-color: transparent;
+      padding: 3px 6px;
     }
-    .btn.small { padding: 3px 8px; font-size: 11px; }
-
-    .mode-tabs {
-      display: inline-flex;
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-primary);
-      border-radius: 8px;
-      padding: 2px;
-      gap: 2px;
-    }
-    .mode-tab {
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      font-size: 11.5px;
-      font-weight: 500;
-      padding: 4px 9px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-    .mode-tab.active {
-      background: var(--bg-primary);
-      color: var(--text-primary);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
-    }
+    .btn.ghost:hover { background: var(--bg-tertiary); }
 
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
     }
     .kpi-card {
       background: var(--bg-secondary);
-      border: 1px solid var(--border-primary);
       border-radius: var(--radius);
       padding: 10px 12px;
     }
     .kpi-label {
       font-size: 11px;
       color: var(--text-tertiary);
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
+      font-weight: 500;
     }
     .kpi-value {
-      font-size: 20px;
-      font-weight: 700;
+      font-size: 18px;
+      font-weight: 650;
       margin: 2px 0;
       display: flex;
       align-items: baseline;
       gap: 4px;
+      font-variant-numeric: tabular-nums;
     }
-    .kpi-unit { font-size: 12px; font-weight: 500; color: var(--text-secondary); }
+    .kpi-unit { font-size: 11.5px; font-weight: 450; color: var(--text-secondary); }
     .kpi-delta { font-size: 11px; font-weight: 500; }
     .status-success { color: var(--success); }
     .status-warning { color: var(--warning); }
     .status-danger { color: var(--danger); }
-    .status-info { color: var(--info); }
+    .status-info { color: var(--text-secondary); }
 
     .main-grid {
       display: grid;
-      grid-template-columns: minmax(250px, 310px) 1fr;
-      gap: 12px;
+      grid-template-columns: minmax(230px, 275px) 1fr;
+      gap: 16px;
       align-items: start;
     }
-    @media (max-width: 680px) {
+    @media (max-width: 660px) {
       .main-grid { grid-template-columns: 1fr; }
     }
 
-    .panel {
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-primary);
-      border-radius: var(--radius);
-      padding: 12px;
+    .section {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
-    .panel-title {
-      font-size: 12px;
-      font-weight: 650;
-      color: var(--text-secondary);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+    .section-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
     }
 
     .presets {
@@ -196,11 +174,24 @@
       flex-wrap: wrap;
       gap: 5px;
     }
+    .preset-btn {
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.12s, color 0.12s;
+    }
+    .preset-btn:hover { background: var(--bg-tertiary); color: var(--text-primary); }
 
     .control-item {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 4px;
     }
     .control-header {
       display: flex;
@@ -218,9 +209,17 @@
       width: 100%;
       accent-color: var(--accent);
       cursor: pointer;
-      margin: 2px 0;
+      margin: 0;
     }
 
+    .chart-panel {
+      border: 1px solid var(--border-primary);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
     .chart-wrap {
       width: 100%;
       position: relative;
@@ -234,7 +233,7 @@
     .legend {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
       margin-top: 6px;
       font-size: 11.5px;
       color: var(--text-secondary);
@@ -242,32 +241,17 @@
     .legend-item {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
     }
     .legend-swatch {
       width: 14px;
-      height: 3px;
+      height: 2.5px;
       border-radius: 2px;
     }
     .legend-swatch.dashed {
       background: repeating-linear-gradient(90deg, currentColor 0 4px, transparent 4px 7px);
       height: 2px;
     }
-
-    .factors {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-    .factor-chip {
-      background: var(--bg-primary);
-      border: 1px solid var(--border-primary);
-      border-radius: 7px;
-      padding: 6px 8px;
-    }
-    .factor-name { font-size: 10.5px; color: var(--text-tertiary); }
-    .factor-mult { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
-    .factor-detail { font-size: 10px; color: var(--text-secondary); margin-top: 1px; }
 
     table {
       width: 100%;
@@ -276,10 +260,11 @@
     }
     th, td {
       text-align: left;
-      padding: 5px 6px;
+      padding: 6px 8px;
       border-bottom: 1px solid var(--border-primary);
     }
-    th { color: var(--text-tertiary); font-weight: 600; font-size: 10.5px; text-transform: uppercase; }
+    tr:last-child td { border-bottom: none; }
+    th { color: var(--text-tertiary); font-weight: 500; font-size: 11px; }
 
     .footer-bar {
       display: flex;
@@ -287,12 +272,13 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      padding-top: 4px;
+      padding-top: 10px;
       border-top: 1px solid var(--border-primary);
     }
     .status-pill {
       font-size: 11px;
       color: var(--text-tertiary);
+      font-weight: 400;
     }
     .empty-state {
       padding: 36px 16px;
@@ -453,7 +439,6 @@
       for (let i = 0; i <= xTicks; i++) {
         const val = xMin + ((xMax - xMin) * i) / xTicks;
         const x = sx(val);
-        grid += `<line x1="${x.toFixed(1)}" y1="${pad.top}" x2="${x.toFixed(1)}" y2="${H - pad.bottom}" stroke="var(--border-primary)" stroke-width="0.6" stroke-dasharray="2 3" />`;
         grid += `<text x="${x.toFixed(1)}" y="${H - pad.bottom + 15}" text-anchor="middle" font-size="10" fill="var(--text-tertiary)">${val.toFixed(1)}</text>`;
       }
 
@@ -521,13 +506,6 @@
       const canMessage = Boolean(caps.message);
       const scenarios = d.scenarios || [];
 
-      const modes = [
-        { id: "degradation_curve", label: "Curve" },
-        { id: "parameter_sweep", label: "Sweep" },
-        { id: "comparison", label: "Compare" },
-        { id: "excursion", label: "Excursion" },
-      ];
-
       const kpisHtml = (d.kpis || [])
         .map(
           (k) => `
@@ -541,7 +519,7 @@
 
       const presetsHtml = (spec.presets || [])
         .map(
-          (p, i) => `<button class="btn small" data-preset="${i}">${esc(p.label)}</button>`
+          (p, i) => `<button class="preset-btn" data-preset="${i}">${esc(p.label)}</button>`
         )
         .join("");
 
@@ -560,18 +538,7 @@
         )
         .join("");
 
-      const factorsHtml = (d.factors || [])
-        .map(
-          (f) => `
-          <div class="factor-chip">
-            <div class="factor-name">${esc(f.name)}</div>
-            <div class="factor-mult">${Number(f.factor).toFixed(2)}×</div>
-            <div class="factor-detail">${esc(f.detail)}</div>
-          </div>`
-        )
-        .join("");
-
-      const tableHtml = (d.table || []).length
+      const tableHtml = (d.table || []).length > 1
         ? `
           <table>
             <thead>
@@ -587,20 +554,10 @@
           </table>`
         : "";
 
-      const drugChipsHtml = (d.drugs || [])
-        .map(
-          (dr) => `
-          <span class="drug-chip">
-            ${esc(dr.name)}
-            ${d.drugs.length > 1 ? `<button data-remove-drug="${esc(dr.id)}" title="Remove">×</button>` : ""}
-          </span>`
-        )
-        .join("");
-
       const isMultiMode = spec.view_mode === "comparison" || spec.view_mode === "parameter_sweep";
       const unselectedDrugs = (d.available_drugs || []).filter((dr) => !(spec.drug_ids || []).includes(dr.id));
       const drugOptionsHtml = isMultiMode
-        ? `<option value="">+ Add drug to compare…</option>` +
+        ? `<option value="">+ Add drug…</option>` +
           unselectedDrugs
             .map((dr) => `<option value="${esc(dr.id)}">${esc(dr.name)}</option>`)
             .join("")
@@ -610,71 +567,71 @@
             )
             .join("");
 
+      const drugChipsHtml = isMultiMode
+        ? (d.drugs || [])
+            .map(
+              (dr) => `
+              <span class="drug-chip">
+                ${esc(dr.name)}
+                ${d.drugs.length > 1 ? `<button data-remove-drug="${esc(dr.id)}" title="Remove">×</button>` : ""}
+              </span>`
+            )
+            .join("")
+        : "";
+
       const scenarioOptionsHtml = scenarios.length
         ? `<select id="scenario-select">
-             <option value="">Load saved scenario (${scenarios.length})…</option>
+             <option value="">Load saved (${scenarios.length})…</option>
              ${scenarios.map((s) => `<option value="${s.id}">${esc(s.name)}</option>`).join("")}
            </select>`
         : "";
 
       root.innerHTML = `
         <div class="header">
-          <div>
+          <div class="header-text">
             <h1 class="title">${esc(spec.title)}</h1>
             <p class="subtitle">${esc(spec.description)}</p>
           </div>
-          <div class="toolbar">
-            <div class="mode-tabs">
-              ${modes
-                .map(
-                  (m) => `<button class="mode-tab ${spec.view_mode === m.id ? "active" : ""}" data-mode="${m.id}">${m.label}</button>`
-                )
-                .join("")}
-            </div>
-          </div>
-        </div>
-
-        <div class="toolbar">
           ${!isMultiMode || unselectedDrugs.length
             ? `<select id="drug-select" title="${isMultiMode ? "Add a drug to compare" : "Select drug"}">
                 ${drugOptionsHtml}
               </select>`
             : ""}
-          <div class="chips-row">${drugChipsHtml}</div>
         </div>
+
+        ${drugChipsHtml ? `<div class="chips-row">${drugChipsHtml}</div>` : ""}
 
         <div class="kpi-grid">${kpisHtml}</div>
 
         <div class="main-grid">
-          <div class="panel">
-            <div class="panel-title">
-              <span>What-If Controls</span>
-              <button class="btn small" id="reset-btn">Reset</button>
+          <div class="section">
+            <div class="section-header">
+              <span>Parameters</span>
+              <button class="btn ghost" id="reset-btn">Reset</button>
             </div>
             ${presetsHtml ? `<div class="presets">${presetsHtml}</div>` : ""}
             ${controlsHtml}
           </div>
 
-          <div class="panel">
-            <div class="panel-title">
+          <div class="chart-panel">
+            <div class="section-header">
               <span>${esc(d.chart?.y_label || "Analysis")}</span>
               <span class="status-pill" id="status-pill">${esc(state.statusMessage)}</span>
             </div>
             ${buildSvgChart(d.chart)}
-            <div class="factors">${factorsHtml}</div>
             ${tableHtml}
           </div>
         </div>
 
         <div class="footer-bar">
           <div class="toolbar">
-            <input type="text" id="scenario-name" placeholder="Scenario name…" style="width:150px" />
-            <button class="btn small" id="save-scenario-btn">Save</button>
+            <input type="text" id="scenario-name" placeholder="Scenario name…" style="width:140px" />
+            <button class="btn" id="save-scenario-btn">Save</button>
             ${scenarioOptionsHtml}
           </div>
           <div class="toolbar">
-            ${canContext ? `<button class="btn small" id="attach-ctx-btn">Attach to Next Message</button>` : ""}
-            ${canMessage ? `<button class="btn small primary" id="send-chat-btn">Ask Chat About This</button>` : ""}
+            ${canContext ? `<button class="btn" id="attach-ctx-btn">Attach to Next Message</button>` : ""}
+            ${canMessage ? `<button class="btn primary" id="send-chat-btn">Ask Chat About This</button>` : ""}
           </div>
         </div>
       `;
@@ -684,29 +641,6 @@
 
     function wireEvents() {
       const spec = state.data.spec;
-
-      // Mode switch
-      root.querySelectorAll("[data-mode]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const nextMode = btn.getAttribute("data-mode");
-          const nextSpec = structuredClone(spec);
-          nextSpec.view_mode = nextMode;
-          if (nextMode === "excursion") {
-            const hasExc = nextSpec.controls.some((c) => c.name === "excursion_temp_c");
-            if (!hasExc) {
-              nextSpec.controls.push(
-                { name: "excursion_temp_c", label: "Excursion Spike Temp", type: "slider", min: 15, max: 70, step: 1, value: 40, unit: "°C" },
-                { name: "excursion_hours", label: "Excursion Duration", type: "slider", min: 0, max: 240, step: 2, value: 48, unit: "hrs" }
-              );
-            }
-          } else if (nextMode === "parameter_sweep" && !nextSpec.sweep_param) {
-            nextSpec.sweep_param = "temp_c";
-            nextSpec.sweep_min = 5;
-            nextSpec.sweep_max = 50;
-          }
-          recalculate(nextSpec, true);
-        });
-      });
 
       // Drug selector
       const drugSel = document.getElementById("drug-select");
